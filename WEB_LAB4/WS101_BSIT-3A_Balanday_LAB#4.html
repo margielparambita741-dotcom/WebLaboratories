@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Real Estate Listings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffeef2;
+      padding: 20px;
+    }
+    h1 {
+      color: #d6336c;
+    }
+    button {
+      margin: 5px;
+      padding: 10px;
+      background-color: #f7a1c4;
+      border: none;
+      cursor: pointer;
+    }
+    pre {
+      background-color: #fff;
+      padding: 10px;
+      border: 1px solid #ccc;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🏡 Real Estate Listings</h1>
+
+  <button onclick="showAveragePrice()">Average Price</button>
+  <button onclick="showFilteredByType('Condo')">Filter: Condo</button>
+  <button onclick="showLargestProperty()">Largest Property</button>
+  <button onclick="showGroupedByPrice()">Group by Price Range</button>
+  <button onclick="simulateFetch()">Fetch New Listings</button>
+
+  <pre id="output">Results will appear here...</pre>
+
+  <script>
+    let properties = [
+      { location: "Manila", type: "Condo", price: 3000000, size: 45 },
+      { location: "Cebu", type: "House", price: 5000000, size: 120 },
+      { location: "Davao", type: "Condo", price: 3500000, size: 60 },
+      { location: "Tagaytay", type: "Villa", price: 8000000, size: 200 }
+    ];
+
+    function showAveragePrice() {
+      const total = properties.reduce((sum, p) => sum + p.price, 0);
+      const avg = total / properties.length;
+      document.getElementById("output").textContent = `Average Price: ₱${avg.toLocaleString()}`;
+    }
+
+    function showFilteredByType(type) {
+      const filtered = properties.filter(p => p.type === type);
+      document.getElementById("output").textContent = `Filtered (${type}):\n` + JSON.stringify(filtered, null, 2);
+    }
+
+    function showLargestProperty() {
+      const largest = properties.reduce((max, p) => p.size > max.size ? p : max, properties[0]);
+      document.getElementById("output").textContent = `Largest Property:\n` + JSON.stringify(largest, null, 2);
+    }
+
+    function showGroupedByPrice() {
+      const groups = {
+        "Low (<₱4M)": properties.filter(p => p.price < 4000000),
+        "Medium (₱4M–₱7M)": properties.filter(p => p.price >= 4000000 && p.price <= 7000000),
+        "High (>₱7M)": properties.filter(p => p.price > 7000000)
+      };
+      document.getElementById("output").textContent = `Grouped by Price:\n` + JSON.stringify(groups, null, 2);
+    }
+
+    async function simulateFetch() {
+      document.getElementById("output").textContent = "Fetching new listings...";
+      await new Promise(resolve => setTimeout(resolve, 2000)); // Simulate delay
+      const newListing = { location: "Boracay", type: "Resort", price: 12000000, size: 300 };
+      properties.push(newListing);
+      document.getElementById("output").textContent = "New listing added:\n" + JSON.stringify(newListing, null, 2);
+    }
+  </script>
+
+</body>
+</html>
