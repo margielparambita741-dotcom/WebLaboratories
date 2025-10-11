@@ -1,0 +1,35 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  padding: 30px;
+  background-color: #fff8f0;
+}
+
+h1 {
+  color: #444;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 16px;
+  background-color: #ff914d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #ff6f00;
+}
+
+#dogContainer {
+  margin-top: 20px;
+}
+
+#dogContainer img {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
